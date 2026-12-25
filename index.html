@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AWS Community Day — Automatic Certificate Generator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">AWS</div>
+      <div>
+        <h1>Automatic Certificate Generator</h1>
+        <p>AWS Student Community Day • Offline-first Browser Demo</p>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="studio">Certificate Studio</button>
+      <button class="tab-btn" data-tab="data">Participants (<span id="countBadge">0</span>)</button>
+      <button class="tab-btn" data-tab="verify">Verify ID</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: STUDIO -->
+    <section id="tab-studio" class="tab-panel active">
+      <div class="studio-grid">
+        <aside class="card">
+          <h2>Template &amp; Branding</h2>
+          <div class="theme-pills" id="themePills">
+            <button class="theme-pill active" data-theme="obsidian">
+              <span class="swatch" style="background: linear-gradient(135deg,#0f172a 60%,#ff9900);"></span>
+              Obsidian Dark
+            </button>
+            <button class="theme-pill" data-theme="summit">
+              <span class="swatch" style="background: linear-gradient(135deg,#ffffff 58%,#232f3e 80%,#ff9900);"></span>
+              Summit Light
+            </button>
+            <button class="theme-pill" data-theme="aurora">
+              <span class="swatch" style="background: linear-gradient(135deg,#0b1120 35%,#0369a1 72%,#ff9900);"></span>
+              Cloud Aurora
+            </button>
+          </div>
+
+          <div class="field">
+            <label for="eventTitle">Event Name</label>
+            <input id="eventTitle" type="text" value="AWS Community Day 2026" />
+          </div>
+
+          <div class="field">
+            <label for="eventSubtitle">Certificate Heading</label>
+            <input id="eventSubtitle" type="text" value="CERTIFICATE OF ACHIEVEMENT" />
+          </div>
+
+          <div class="two-col">
+            <div class="field">
+              <label for="idPrefix">ID Prefix</label>
+              <input id="idPrefix" type="text" value="AWSCD-2026" />
+            </div>
+            <div class="field">
+              <label for="venue">Location / Format</label>
+              <input id="venue" type="text" value="Campus Auditorium &amp; Live" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="verifyBaseUrl">QR Verification Base URL</label>
+            <input id="verifyBaseUrl" type="text" value="https://verify.awscd.dev/?id=" />
+          </div>
+
+          <h3>Signatories</h3>
+          <div class="two-col">
+            <div class="field">
+              <label for="sig1Name">Signatory 1 Name</label>
+              <input id="sig1Name" type="text" value="Dr. Rajesh Mehta" />
+            </div>
+            <div class="field">
+              <label for="sig1Title">Signatory 1 Title</label>
+              <input id="sig1Title" type="text" value="Faculty Advisor" />
+            </div>
+          </div>
+          <div class="two-col">
+            <div class="field">
+              <label for="sig2Name">Signatory 2 Name</label>
+              <input id="sig2Name" type="text" value="Ananya Verma" />
+            </div>
+            <div class="field">
+              <label for="sig2Title">Signatory 2 Title</label>
+              <input id="sig2Title" type="text" value="AWS Club Lead" />
+            </div>
+          </div>
+
+          <h3>Quick Export</h3>
+          <div class="btn-row">
+            <button class="btn btn-primary" id="btnDownloadPng">Download PNG</button>
+            <button class="btn" id="btnDownloadPdf">Download PDF</button>
+          </div>
+          <div class="btn-row" style="margin-top:8px;">
+            <button class="btn btn-primary" id="btnBulkZip" style="flex:1;">Generate All (.zip)</button>
+          </div>
+          <div class="btn-row" style="margin-top:8px;">
+            <button class="btn btn-sm" id="btnExportRegistryCsv">Export Registry CSV</button>
+            <button class="btn btn-sm" id="btnExportRegistryJson">Export Registry JSON</button>
+          </div>
+
+          <div class="progress-wrap" id="progressWrap">
+            <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+            <div class="progress-label" id="progressLabel">Preparing…</div>
+          </div>
+
+          <p class="helper">
+            All rendering, QR code generation, PDF wrapping, and ZIP packaging run <strong>100% locally in your browser</strong> with zero external libraries or uploads.
+          </p>
+        </aside>
+
+        <section class="card">
+          <div class="preview-header">
+            <div class="preview-meta">
+              <strong id="previewName" style="color:var(--text);font-size:15px;">—</strong>
+              <span class="badge" id="previewRole">—</span>
+              <span class="badge badge-sky mono" id="previewId">—</span>
+            </div>
+            <span class="helper" style="margin:0;">Canvas: 2000 × 1414 px (A4 Landscape ratio)</span>
+          </div>
+
+          <div class="canvas-frame">
+            <canvas id="certCanvas" width="2000" height="1414"></canvas>
+          </div>
+
+          <div class="nav-strip">
+            <div class="btn-row">
+              <button class="btn btn-sm" id="btnPrev">&larr; Previous</button>
+              <button class="btn btn-sm" id="btnNext">Next &rarr;</button>
+            </div>
+            <div class="preview-meta">
+              <span id="counterLabel">0 of 0</span>
+              <span class="mono" style="color:var(--muted);">Verify hash: <span id="previewHash">—</span></span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- TAB 2: PARTICIPANTS -->
+    <section id="tab-data" class="tab-panel">
+      <div class="card">
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <input id="searchInput" type="text" placeholder="Search name, email, or track…" style="width:240px;" />
+            <select id="roleFilter" style="width:160px;">
+              <option value="ALL">All Roles</option>
+              <option value="Winner">Winner</option>
+              <option value="Speaker">Speaker</option>
+              <option value="Organizer">Organizer</option>
+              <option value="Volunteer">Volunteer</option>
+              <option value="Participant">Participant</option>
+            </select>
+          </div>
+          <div class="toolbar-right">
+            <input class="file-input" type="file" id="csvFileInput" accept=".csv" />
+            <button class="btn btn-sm" id="btnImportCsv">Import CSV</button>
+            <button class="btn btn-sm" id="btnDownloadSampleCsv">Sample CSV</button>
+            <button class="btn btn-sm" id="btnResetSample">Load 12 Dummy Records</button>
+            <button class="btn btn-primary btn-sm" id="btnToggleAdd">+ Add Participant</button>
+          </div>
+        </div>
+
+        <div id="addFormCard" style="display:none;margin-bottom:16px;padding:14px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);">
+          <div class="two-col" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));">
+            <div class="field"><label>Full Name</label><input id="newName" type="text" placeholder="e.g. Kabir Malhotra" /></div>
+            <div class="field"><label>Email</label><input id="newEmail" type="email" placeholder="kabir@example.com" /></div>
+            <div class="field">
+              <label>Role</label>
+              <select id="newRole">
+                <option>Participant</option>
+                <option>Winner</option>
+                <option>Speaker</option>
+                <option>Volunteer</option>
+                <option>Organizer</option>
+              </select>
+            </div>
+            <div class="field"><label>Track / Session</label><input id="newTrack" type="text" placeholder="Serverless Workshop" /></div>
+            <div class="field"><label>Issued Date</label><input id="newDate" type="date" value="2026-12-28" /></div>
+            <div class="field"><label>Organization</label><input id="newOrg" type="text" value="AWS Student Community" /></div>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary btn-sm" id="btnSaveParticipant">Save &amp; Preview</button>
+            <button class="btn btn-sm" id="btnCancelAdd">Cancel</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Certificate ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Track / Achievement</th>
+                <th>Date</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="participantsBody"></tbody>
+          </table>
+        </div>
+        <p class="helper">Tip: Click <strong>Preview</strong> on any row to jump directly to its rendered certificate with a unique scannable QR code. Expected CSV headers: <span class="mono">name,email,role,track,issued_date,organization</span>.</p>
+      </div>
+    </section>
+
+    <!-- TAB 3: VERIFY -->
+    <section id="tab-verify" class="tab-panel">
+      <div class="card verify-box">
+        <h2>Certificate Verification Portal</h2>
+        <p class="helper" style="margin-bottom:14px;">
+          Every certificate embeds a unique <strong>Certificate ID</strong>, a scannable <strong>QR code</strong>, and a short <strong>integrity hash</strong>. Verify any ID against the currently loaded participant list below.
+        </p>
+
+        <div style="display:flex;gap:10px;">
+          <input id="verifyInput" type="text" class="mono" placeholder="Enter Certificate ID (e.g. AWSCD-2026-0001-XXXX)" />
+          <button class="btn btn-primary" id="btnVerify">Verify</button>
+        </div>
+        <div class="btn-row" style="margin-top:10px;">
+          <button class="btn btn-sm" id="btnFillFirstId">Use Current Certificate ID</button>
+          <button class="btn btn-sm" id="btnFillFakeId">Test Invalid ID</button>
+        </div>
+
+        <div id="verifyResult" class="verify-result"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="qr.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
