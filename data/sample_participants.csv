@@ -1,0 +1,13 @@
+name,email,role,track,issued_date,organization
+Aarav Sharma,aarav.sharma@example.com,Winner,Serverless & AWS Lambda Hackathon,2026-12-28,AWS Student Community
+Priya Nair,priya.nair@example.com,Speaker,Generative AI with Amazon Bedrock,2026-12-28,Cloud Builders Guild
+Rohan Deshmukh,rohan.deshmukh@example.com,Participant,Cloud Security & IAM Workshop,2026-12-28,AWS Student Community
+Ananya Verma,ananya.verma@example.com,Organizer,Event Lead & Architecture Track,2026-12-28,AWS Student Community
+Vikram Patel,vikram.patel@example.com,Volunteer,Registration & Lab Support,2026-12-28,AWS Student Community
+Sneha Kulkarni,sneha.kulkarni@example.com,Participant,Kubernetes on Amazon EKS,2026-12-28,Cloud Builders Guild
+Karthik Iyer,karthik.iyer@example.com,Winner,Best Cloud Architecture Pitch,2026-12-28,AWS Student Community
+Meera Joshi,meera.joshi@example.com,Participant,DevOps & CI/CD with CodePipeline,2026-12-28,AWS Student Community
+Aditya Rao,aditya.rao@example.com,Speaker,FinOps & Cost Optimization on AWS,2026-12-28,Serverless Collective
+Diya Menon,diya.menon@example.com,Participant,Data Engineering with AWS Glue,2026-12-28,AWS Student Community
+Siddharth Gupta,siddharth.gupta@example.com,Volunteer,Live Demo & Stage Tech Crew,2026-12-28,AWS Student Community
+Ishita Banerjee,ishita.banerjee@example.com,Participant,Zero-to-Hero Cloud Foundations,2026-12-28,Cloud Builders Guild

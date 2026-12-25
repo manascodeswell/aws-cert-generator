@@ -1,0 +1,98 @@
+[
+  {
+    "name": "Aarav Sharma",
+    "email": "aarav.sharma@example.com",
+    "role": "Winner",
+    "track": "Serverless & AWS Lambda Hackathon",
+    "issued_date": "2026-12-28",
+    "organization": "AWS Student Community"
+  },
+  {
+    "name": "Priya Nair",
+    "email": "priya.nair@example.com",
+    "role": "Speaker",
+    "track": "Generative AI with Amazon Bedrock",
+    "issued_date": "2026-12-28",
+    "organization": "Cloud Builders Guild"
+  },
+  {
+    "name": "Rohan Deshmukh",
+    "email": "rohan.deshmukh@example.com",
+    "role": "Participant",
+    "track": "Cloud Security & IAM Workshop",
+    "issued_date": "2026-12-28",
+    "organization": "AWS Student Community"
+  },
+  {
+    "name": "Ananya Verma",
+    "email": "ananya.verma@example.com",
+    "role": "Organizer",
+    "track": "Event Lead & Architecture Track",
+    "issued_date": "2026-12-28",
+    "organization": "AWS Student Community"
+  },
+  {
+    "name": "Vikram Patel",
+    "email": "vikram.patel@example.com",
+    "role": "Volunteer",
+    "track": "Registration & Lab Support",
+    "issued_date": "2026-12-28",
+    "organization": "AWS Student Community"
+  },
+  {
+    "name": "Sneha Kulkarni",
+    "email": "sneha.kulkarni@example.com",
+    "role": "Participant",
+    "track": "Kubernetes on Amazon EKS",
+    "issued_date": "2026-12-28",
+    "organization": "Cloud Builders Guild"
+  },
+  {
+    "name": "Karthik Iyer",
+    "email": "karthik.iyer@example.com",
+    "role": "Winner",
+    "track": "Best Cloud Architecture Pitch",
+    "issued_date": "2026-12-28",
+    "organization": "AWS Student Community"
+  },
+  {
+    "name": "Meera Joshi",
+    "email": "meera.joshi@example.com",
+    "role": "Participant",
+    "track": "DevOps & CI/CD with CodePipeline",
+    "issued_date": "2026-12-28",
+    "organization": "AWS Student Community"
+  },
+  {
+    "name": "Aditya Rao",
+    "email": "aditya.rao@example.com",
+    "role": "Speaker",
+    "track": "FinOps & Cost Optimization on AWS",
+    "issued_date": "2026-12-28",
+    "organization": "Serverless Collective"
+  },
+  {
+    "name": "Diya Menon",
+    "email": "diya.menon@example.com",
+    "role": "Participant",
+    "track": "Data Engineering with AWS Glue",
+    "issued_date": "2026-12-28",
+    "organization": "AWS Student Community"
+  },
+  {
+    "name": "Siddharth Gupta",
+    "email": "siddharth.gupta@example.com",
+    "role": "Volunteer",
+    "track": "Live Demo & Stage Tech Crew",
+    "issued_date": "2026-12-28",
+    "organization": "AWS Student Community"
+  },
+  {
+    "name": "Ishita Banerjee",
+    "email": "ishita.banerjee@example.com",
+    "role": "Participant",
+    "track": "Zero-to-Hero Cloud Foundations",
+    "issued_date": "2026-12-28",
+    "organization": "Cloud Builders Guild"
+  }
+]
